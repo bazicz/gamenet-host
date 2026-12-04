@@ -1,3 +1,4 @@
+
 (() => {
   "use strict";
 
@@ -7,8 +8,7 @@
   const startButton = $("startButton");
   const retryButton = $("retryButton");
   const cacheStatus = $("cacheStatus");
-  const countdownEl = $("countdown");
-  let countdownTimer = null;
+
   let started = false;
 
   function show(view) {
@@ -18,76 +18,60 @@
     view.classList.remove("hidden");
   }
 
-  function stopCountdown() {
-    if (countdownTimer !== null) {
-      clearInterval(countdownTimer);
-      countdownTimer = null;
-    }
-  }
-
   async function prepareShell() {
-    // Cache only the GameNet landing-page assets here. Karo keeps and manages
-    // its own original exploit files and cache inside ./g2allpro/.
-    if (!("caches" in window) || !("serviceWorker" in navigator)) {
-      cacheStatus.textContent = "صفحه آماده است؛ در حال ورود به هسته Karo...";
-      startButton.disabled = false;
-      beginCountdown();
-      return;
-    }
+    startButton.disabled = true;
+    cacheStatus.textContent = "در حال آماده‌سازی صفحه...";
 
     try {
-      await navigator.serviceWorker.register("./service-worker.js");
-      await navigator.serviceWorker.ready;
-      const cache = await caches.open("gamenet-shell-v2");
-      await cache.addAll([
-        "./", "./index.html", "./style.css", "./app.js",
-        "./assets/gamenet-logo.webp", "./manifest.webmanifest"
-      ]);
-      cacheStatus.textContent = "صفحه GameNet آماده شد؛ فایل‌های Karo در مرحله بعد بررسی می‌شوند.";
-      startButton.disabled = false;
-      beginCountdown();
-    } catch (error) {
-      // Do not block the original Karo host if the optional shell cache fails.
-      cacheStatus.textContent = "در حال ورود به هسته اصلی Karo...";
-      startButton.disabled = false;
-      beginCountdown();
-    }
-  }
+      if ("caches" in window && "serviceWorker" in navigator) {
+        await navigator.serviceWorker.register("./service-worker.js");
+        await navigator.serviceWorker.ready;
 
-  function beginCountdown() {
-    stopCountdown();
-    let remaining = 5;
-    countdownEl.textContent = String(remaining);
-    countdownTimer = setInterval(() => {
-      remaining -= 1;
-      countdownEl.textContent = String(Math.max(remaining, 0));
-      if (remaining <= 0) {
-        stopCountdown();
-        openKaroHost();
+        const cache = await caches.open("gamenet-shell-v2");
+
+        await cache.addAll([
+          "./",
+          "./index.html",
+          "./style.css",
+          "./app.js",
+          "./assets/gamenet-logo.webp",
+          "./manifest.webmanifest"
+        ]);
       }
-    }, 1000);
+    } catch (error) {
+      console.warn("GameNet shell cache:", error);
+    }
+
+    cacheStatus.textContent =
+      "در صورت خاموش شدن کنسول ابتدا کش مرورگر را پاک کنید، سپس عملیات را مجدداً تکرار کنید.";
+
+    startButton.disabled = false;
   }
 
   function openKaroHost() {
     if (started) return;
+
     started = true;
-    stopCountdown();
+    startButton.disabled = true;
+
     show(running);
-    $("stageText").textContent = "در حال باز کردن هسته اصلی Karo...";
-    $("progressLabel").textContent = "انتقال به هاست اصلی";
-    // Navigate to the real, existing Karo host. Do not iframe it and do not
-    // claim exploit success here; Karo performs its own firmware detection,
-    // payload loading, and cache handling.
+
+    $("stageText").textContent =
+      "در حال باز کردن هسته اصلی Karo...";
+
+    $("progressLabel").textContent =
+      "انتقال به هاست اصلی";
+
     window.location.replace("./g2allpro/");
   }
 
   startButton.addEventListener("click", openKaroHost);
+
   if (retryButton) {
     retryButton.addEventListener("click", () => {
       started = false;
       show(ready);
-      startButton.disabled = false;
-      beginCountdown();
+      prepareShell();
     });
   }
 
