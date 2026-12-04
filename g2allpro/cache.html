@@ -1,26 +1,95 @@
-<html manifest="Cache.manifest">
+<!doctype html>
+<html lang="fa" manifest="Cache.manifest">
 <head>
-<title>Karo Host Auto Exploit GoldHen PS4 5.05 & 6.72 & (7.XX - 14.02) FW</title>
-<link rel="stylesheet" href="style.css">
-<meta charset="utf-8">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b13">
+  <title>GameNet | آماده‌سازی کش</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<script>
-history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
-function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));setTimeout(function(){window.progress.innerHTML="Installing Offline Cache: " + Percent + "%";},500)}
-function DisplayCacheProgress(){setTimeout(function(){window.progress.innerHTML="Page Cached Successfully!!";},1500);setTimeout(function(){window.progress.innerHTML="Reopen the Page !!";},3500);}window.applicationCache.addEventListener("progress",DLProgress,false);window.applicationCache.oncached=function(e){DisplayCacheProgress();};window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
-</script>
-<br>
-<h1 style='text-shadow: 4px 4px 4px black;font-size:30px;text-align:center;text-shadow: 4px 4px 4px black;color:yellow;margin-top:1%;'>Karo Host Auto Exploit GoldHen PS4 5.05 & 6.72 & (7.XX - 14.02) FW</h1>
-<h1 id=progress style='font-size:25px;text-align:center;text-shadow: 4px 4px 4px black;color:white;'>Caching... Wait</h1>
+  <main class="gn-shell">
+    <header class="gn-brand">
+      <img class="gn-logo" src="../assets/gamenet-logo.webp" alt="GameNet" onerror="this.style.display='none'">
+      <div class="gn-brand-name">GAMENET</div>
+      <div class="gn-subtitle">OFFLINE CACHE INSTALLER</div>
+    </header>
+    <section class="gn-panel" aria-live="polite">
+      <div class="gn-side-lines" aria-hidden="true"><i></i><i></i></div>
+      <div class="gn-kicker">FIRST-TIME SETUP</div>
+      <h1 id="progress">در حال آماده‌سازی کش...</h1>
+      <p id="gn-detail">لطفاً مرورگر را نبندید.</p>
+      <div class="gn-count" id="gn-percent">۰٪</div>
+      <div class="gn-track"><div id="gn-bar" class="gn-bar"></div></div>
+      <div class="gn-foot" id="gn-foot">پس از تکمیل، صفحه هاست به‌صورت خودکار باز می‌شود.</div>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var appCache = window.applicationCache;
+      var title = document.getElementById('progress');
+      var detail = document.getElementById('gn-detail');
+      var percent = document.getElementById('gn-percent');
+      var bar = document.getElementById('gn-bar');
+      var foot = document.getElementById('gn-foot');
+      var completed = false;
 
-<div class="content" >
- 	    <div class="text" >
- 	        <br><span style="text-shadow: 4px 4px 4px black;" class="yellow" >Designed, Compiled by :</span >&nbsp;&nbsp; <span style="text-shadow: 4px 4px 4px black;" class="hue" >Karo Sharifi</span>
- 	        <br><br><br><br><span style="text-shadow: 4px 4px 4px black;" class="yellow" >Super Special Thanks To :</span >&nbsp;&nbsp; <a style="font-size:25px;text-align:center;text-shadow: 4px 4px 4px black;color:white;">Sleirsgoevy , Al Azif , ChendoChap , SiSTRo ,Specter ,Abc ,Xalfia ,Znullptr ,hippie68 ... </a>
-	    </div>
-</div>
+      function showProgress(value) {
+        value = Math.max(0, Math.min(100, value));
+        percent.textContent = Math.round(value) + '٪';
+        bar.style.width = value + '%';
+      }
+      function finish() {
+        if (completed) return;
+        completed = true;
+        showProgress(100);
+        title.textContent = 'کش با موفقیت آماده شد';
+        detail.textContent = '۵ ثانیه دیگر هاست GameNet باز می‌شود.';
+        var remaining = 5;
+        percent.textContent = '۵';
+        var timer = setInterval(function () {
+          remaining--;
+          if (remaining > 0) {
+            percent.textContent = String(remaining);
+            detail.textContent = 'بازگشت خودکار به هاست';
+          } else {
+            clearInterval(timer);
+            window.location.replace('index.html?cache=ready');
+          }
+        }, 1000);
+      }
+
+      if (!appCache) {
+        title.textContent = 'کش آفلاین پشتیبانی نمی‌شود';
+        detail.textContent = 'مرورگر PS4 را بررسی کنید.';
+        return;
+      }
+      appCache.addEventListener('checking', function () {
+        title.textContent = 'در حال بررسی فایل‌ها...';
+      }, false);
+      appCache.addEventListener('downloading', function () {
+        title.textContent = 'در حال دانلود فایل‌های هاست...';
+      }, false);
+      appCache.addEventListener('progress', function (event) {
+        if (event.lengthComputable && event.total > 0) {
+          showProgress((event.loaded / event.total) * 100);
+        }
+      }, false);
+      appCache.addEventListener('cached', finish, false);
+      appCache.addEventListener('updateready', finish, false);
+      appCache.addEventListener('noupdate', finish, false);
+      appCache.addEventListener('error', function () {
+        title.textContent = 'خطا در آماده‌سازی کش';
+        detail.textContent = 'اتصال اینترنت و فایل‌های هاست را بررسی کنید و دوباره تلاش کنید.';
+        foot.textContent = 'اگر خطا تکرار شد، کش مرورگر PS4 را پاک و دوباره نصب کنید.';
+      }, false);
+
+      if (appCache.status === appCache.IDLE || appCache.status === appCache.UPDATEREADY) {
+        finish();
+      } else {
+        try { appCache.update(); } catch (e) {}
+      }
+    })();
+  </script>
 </body>
-
 </html>
-
