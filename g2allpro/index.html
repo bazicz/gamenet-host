@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" manifest="Cache.manifest">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,7 +22,6 @@
       <div class="gn-brand-name">GAMENET</div>
       <div class="gn-subtitle">PS4 EXPLOIT HOST</div>
     </header>
-
     <section class="gn-panel" aria-live="polite">
       <div class="gn-side-lines" aria-hidden="true"><i></i><i></i></div>
       <div class="gn-kicker">AUTOMATIC HOST</div>
@@ -33,7 +32,6 @@
       <div class="gn-foot" id="gn-foot">GameNet • Powered by Karo Host</div>
     </section>
   </main>
-
   <div id="all" class="content gn-credits">
     <div class="text">
       <span class="yellow">Original host:</span> <span class="hue">Karo Sharifi</span>
@@ -42,21 +40,18 @@
       <span class="gn-thanks">Sleirsgoevy, Al Azif, ChendoChap, SiSTRo, Abc, Xalfia, Specter, Znullptr</span>
     </div>
   </div>
-
   <script>
     var outputConsole = document.getElementById('progress');
     var detailConsole = document.getElementById('gn-detail');
     var countConsole = document.getElementById('gn-count');
     var bar = document.getElementById('gn-bar');
     var foot = document.getElementById('gn-foot');
-
     window.log = function (msg, color) {
       outputConsole.textContent = String(msg);
       if (color) outputConsole.style.color = color;
       detailConsole.textContent = 'وضعیت اجرای هاست';
     };
     window.logger = window.log;
-
     window.addEventListener('error', function (event) {
       var reason = event.error;
       var message = 'خطا در اجرای هاست';
@@ -70,7 +65,6 @@
       window.log('فایل موردنیاز پیدا نشد؛ کش مرورگر را دوباره نصب کنید.', '#ff647c');
       detailConsole.textContent = 'Content not found';
     }
-
     function startKaroHost() {
       var uaFull = navigator.userAgent;
       var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
@@ -84,7 +78,6 @@
         countConsole.textContent = 'PS4 required';
         return;
       }
-
       countConsole.textContent = 'Firmware ' + fwVersion;
       detailConsole.textContent = 'در حال بارگذاری بخش سازگار با فریمور کنسول';
       bar.style.width = '100%';
@@ -96,7 +89,6 @@
         if (onload) script.onload = onload;
         document.head.appendChild(script);
       }
-
       if (fwNum === 5.05 || fwNum === 5.07) {
         loadScript('exploit5.js', function () {
           try { exploit(); } catch (error) { window.log('Exploit error: ' + error, '#ff647c'); }
@@ -132,7 +124,6 @@
         detailConsole.textContent = 'Supported range: 5.05 تا 14.02 (طبق فایل‌های موجود)';
       }
     }
-
     // Countdown begins only after the cached host page has been opened.
     var seconds = 5;
     countConsole.textContent = 'شروع خودکار: ' + seconds;
