@@ -1,0 +1,10 @@
+{
+  "name": "GameNet PS4 Host",
+  "short_name": "GameNet",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#08090d",
+  "theme_color": "#08090d",
+  "lang": "fa",
+  "dir": "rtl"
+}

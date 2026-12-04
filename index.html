@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090d">
+  <title>GameNet | PS4 Host</title>
+  <link rel="icon" href="assets/gamenet-logo.webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body>
+  <main class="page">
+    <header class="brand">
+      <img class="brand-logo" src="assets/gamenet-logo.webp" alt="GameNet">
+    </header>
+
+    <section class="host-frame" aria-live="polite">
+      <span class="neon neon-left"></span>
+      <span class="neon neon-right"></span>
+
+      <div id="ready" class="state state-ready">
+        <p class="eyebrow">GAMENET HOST</p>
+        <h1>آماده اجرا</h1>
+        <p class="description">برای شروع عملیات دکمه زیر را انتخاب کنید</p>
+        <button id="startButton" class="start-button" type="button" disabled>
+          <span>START</span>
+        </button>
+        <p id="cacheStatus" class="status">در حال آماده‌سازی فایل‌های صفحه...</p>
+        <p id="autoStatus" class="auto-status">شروع خودکار پس از <strong id="countdown">۵</strong> ثانیه</p>
+      </div>
+
+      <div id="running" class="state hidden">
+        <p class="eyebrow">GAMENET HOST</p>
+        <h1>لطفاً منتظر بمانید</h1>
+        <p id="stageText" class="description">در حال آغاز عملیات...</p>
+        <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+        <p id="progressLabel" class="status">در حال اجرا</p>
+      </div>
+
+      <div id="success" class="state hidden">
+        <div class="success-mark" aria-hidden="true">✓</div>
+        <p class="eyebrow">GAMENET HOST</p>
+        <h1>عملیات با موفقیت انجام شد</h1>
+        <p class="description success-copy">لطفاً برای رفتن به لیست بازی‌ها دکمه PS را فشار دهید</p>
+      </div>
+
+      <div id="error" class="state hidden">
+        <p class="eyebrow">GAMENET HOST</p>
+        <h1>اجرای عملیات ناموفق بود</h1>
+        <p id="errorText" class="description">لطفاً دوباره تلاش کنید.</p>
+        <button id="retryButton" class="start-button" type="button">تلاش مجدد</button>
+      </div>
+    </section>
+
+    <footer>LINK TO THE GAMING WORLD</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
