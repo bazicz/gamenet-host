@@ -34,7 +34,7 @@
           "./index.html",
           "./style.css",
           "./app.js",
-          "./assets/gamenet-logo.webp",
+          "./assets/gamenet-logo.png",
           "./manifest.webmanifest"
         ]);
       }
